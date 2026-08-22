@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,11 +13,16 @@
             --border-color: #333;
             --text-main: #f5f5f5;
             --text-muted: #888;
-            --accent-color: #ffcc00; /* Stark yellow accent */
+            --accent-color: #ffcc00;
+            /* Stark yellow accent */
             --accent-hover: #e6b800;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -37,7 +43,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         /* Tabs Navigation */
@@ -59,7 +65,10 @@
             transition: all 0.2s ease;
         }
 
-        .tab-btn:hover { color: var(--text-main); }
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
         .tab-btn.active {
             color: var(--accent-color);
             border-bottom: 2px solid var(--accent-color);
@@ -67,14 +76,53 @@
         }
 
         /* Tab Content Areas */
-        .tab-content { display: none; flex-direction: column; flex: 1; }
-        .tab-content.active { display: flex; }
+        .tab-content {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .tab-content.active {
+            display: flex;
+        }
 
         /* Toolbar */
         .toolbar {
             display: flex;
             padding: 0.75rem 1rem;
             border-bottom: 1px solid var(--border-color);
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tool-group {
+            display: flex;
+            flex-direction: column;
+            /* Stacks the label above the buttons */
+            gap: 0.4rem;
+            background: #222;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .button-row {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .group-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            user-select: none;
+        }
+
+        .action-group {
+            margin-left: auto;
+            display: flex;
             gap: 0.5rem;
             align-items: center;
         }
@@ -82,16 +130,19 @@
         button.tool-btn {
             background-color: transparent;
             color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 0.5rem 1rem;
+            border: 1px solid transparent;
+            padding: 0.4rem 0.8rem;
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
             transition: 0.2s;
         }
 
-        button.tool-btn:hover { background-color: #2a2a2a; }
-        
+        button.tool-btn:hover {
+            background-color: #333;
+            border-color: var(--border-color);
+        }
+
         button.action-btn {
             margin-left: auto;
             background-color: var(--accent-color);
@@ -104,10 +155,13 @@
             transition: 0.2s;
         }
 
-        button.action-btn:hover { background-color: var(--accent-hover); }
+        button.action-btn:hover {
+            background-color: var(--accent-hover);
+        }
 
         /* Textareas and Previews */
-        textarea, .preview-box {
+        textarea,
+        .preview-box {
             width: 100%;
             height: 400px;
             padding: 1rem;
@@ -120,15 +174,19 @@
             font-family: inherit;
         }
 
-        textarea:focus { outline: none; }
-        
+        textarea:focus {
+            outline: none;
+        }
+
         .preview-box {
             overflow-y: auto;
             display: none;
             background-color: #121212;
         }
 
-        .preview-box.active { display: block; }
+        .preview-box.active {
+            display: block;
+        }
 
         /* Markdown specific toggle */
         .md-toggle {
@@ -137,6 +195,7 @@
             border-radius: 4px;
             overflow: hidden;
         }
+
         .md-toggle-btn {
             background: transparent;
             border: none;
@@ -144,6 +203,7 @@
             padding: 0.4rem 1rem;
             cursor: pointer;
         }
+
         .md-toggle-btn.active {
             background: var(--border-color);
             color: var(--text-main);
@@ -164,6 +224,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="app-container">
@@ -174,18 +235,50 @@
 
         <div id="tab-unicode" class="tab-content active">
             <div class="toolbar">
-                <button class="tool-btn" onclick="applyUnicodeStyle('bold')" title="Bold">B</button>
-                <button class="tool-btn" style="font-style: italic;" onclick="applyUnicodeStyle('italic')" title="Italic">I</button>
-                <button class="action-btn" onclick="copyText('unicodeInput')">Copy to Clipboard</button>
+                <div class="tool-group">
+                    <span class="group-label">Core Formatting</span>
+                    <div class="button-row">
+                        <button class="tool-btn" onclick="applyUnicodeStyle('bold')" title="Toggle Bold Style"
+                            aria-label="Toggle Bold Style">Bold</button>
+                        <button class="tool-btn" style="font-style: italic;" onclick="applyUnicodeStyle('italic')"
+                            title="Toggle Italic Style" aria-label="Toggle Italic Style">Italic</button>
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <span class="group-label">Aesthetic Variants</span>
+                    <div class="button-row">
+                        <button class="tool-btn" style="font-family: monospace;" onclick="applyUnicodeStyle('mono')"
+                            title="Apply Monospace Style" aria-label="Apply Monospace Style">Monospace</button>
+                        <button class="tool-btn" style="font-family: serif;" onclick="applyUnicodeStyle('serif')"
+                            title="Apply Serif Style" aria-label="Apply Serif Style">Serif</button>
+                        <button class="tool-btn" style="font-weight: bold;" onclick="applyUnicodeStyle('double')"
+                            title="Apply Double-Struck Style" aria-label="Apply Double-Struck Style">Double-Struck</button>
+                        <button class="tool-btn" style="font-family: cursive;" onclick="applyUnicodeStyle('cursive')"
+                            title="Apply Cursive Style" aria-label="Apply Cursive Style">Cursive</button>
+                    </div>
+                </div>
             </div>
             <textarea id="unicodeInput" placeholder="Type here, select text, and apply styles..."></textarea>
+            <div style="padding: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                <div class="action-group">
+                    <button class="tool-btn" onclick="stripUnicodeStyles('unicodeInput')" title="Remove all formatting"
+                        aria-label="Remove all formatting">Reset Styles</button>
+                    <button class="action-btn" onclick="copyText('unicodeInput')" title="Copy to Clipboard"
+                        aria-label="Copy to Clipboard">Copy Output</button>
+                </div>
+                <p><strong>Instructions:</strong> Type your text in the box above. Select any portion of the text and click the formatting buttons to apply styles. You can combine Bold and Italic for stacked effects. The aesthetic variant buttons will replace the current style with their respective look. Use the "Reset Styles" button to strip all formatting from either the selected text or the entire box if no selection is made.</p>
+                <p><em>Note:</em> The "Copy Output" button will copy the entire contents of the box, including any Unicode styling, to your clipboard for easy pasting into LinkedIn or other platforms.</p>
+            </div>
         </div>
 
         <div id="tab-markdown" class="tab-content">
             <div class="toolbar">
                 <div class="md-toggle">
-                    <button id="md-edit-btn" class="md-toggle-btn active" onclick="toggleMarkdownView('edit')">Edit</button>
-                    <button id="md-prev-btn" class="md-toggle-btn" onclick="toggleMarkdownView('preview')">Preview</button>
+                    <button id="md-edit-btn" class="md-toggle-btn active"
+                        onclick="toggleMarkdownView('edit')">Edit</button>
+                    <button id="md-prev-btn" class="md-toggle-btn"
+                        onclick="toggleMarkdownView('preview')">Preview</button>
                 </div>
                 <button class="action-btn" onclick="copyText('markdownInput')">Copy Raw Markdown</button>
             </div>
@@ -198,52 +291,78 @@
 
     <script>
         // --- 1. Unicode Mapping Logic ---
-        
-        // Base sets (Math Sans-Serif chosen for best cross-platform readability)
+
+        // Base sets
         const U_NORMAL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-        const U_BOLD   = '𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵';
-        const U_ITALIC = '𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻0123456789'; // Digits remain normal in this block
+        const U_BOLD = '𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵';
+        const U_ITALIC = '𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻0123456789';
         const U_BOLDIT = '𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯0123456789';
 
-        // Convert strings to arrays to handle surrogate pairs safely
+        // Aesthetic Variant sets
+        const U_MONO = '𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿';
+        const U_SERIF = '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗'; // Math Serif Bold
+        const U_DOUBLE = '𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠ℙ𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡';
+        const U_CURSIVE = '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789';
+
         const arrNormal = Array.from(U_NORMAL);
-        const arrBold   = Array.from(U_BOLD);
+        const arrBold = Array.from(U_BOLD);
         const arrItalic = Array.from(U_ITALIC);
         const arrBoldIt = Array.from(U_BOLDIT);
+        const arrMono = Array.from(U_MONO);
+        const arrSerif = Array.from(U_SERIF);
+        const arrDouble = Array.from(U_DOUBLE);
+        const arrCursive = Array.from(U_CURSIVE);
 
-        // Build the state map for fast O(1) lookups
         const charMap = new Map();
-        
+
         for (let i = 0; i < arrNormal.length; i++) {
             charMap.set(arrNormal[i], { index: i, state: 'normal' });
-            charMap.set(arrBold[i],   { index: i, state: 'bold' });
+            charMap.set(arrBold[i], { index: i, state: 'bold' });
             charMap.set(arrItalic[i], { index: i, state: 'italic' });
             charMap.set(arrBoldIt[i], { index: i, state: 'boldIt' });
+            charMap.set(arrMono[i], { index: i, state: 'mono' });
+            charMap.set(arrSerif[i], { index: i, state: 'serif' });
+            charMap.set(arrDouble[i], { index: i, state: 'double' });
+            charMap.set(arrCursive[i], { index: i, state: 'cursive' });
         }
 
-        // State Machine for Unstacking
+        // State Machine for Unstacking & Variant Toggling
         function getNextState(currentState, toggleAction) {
+            // Un-toggle if clicking the active variant
+            if (currentState === toggleAction) return 'normal';
+
+            // Core stackable logic (Bold/Italic)
             if (toggleAction === 'bold') {
                 if (currentState === 'normal') return 'bold';
-                if (currentState === 'bold') return 'normal';
                 if (currentState === 'italic') return 'boldIt';
                 if (currentState === 'boldIt') return 'italic';
+                return 'bold'; // Overrides aesthetic variants
             }
             if (toggleAction === 'italic') {
                 if (currentState === 'normal') return 'italic';
-                if (currentState === 'italic') return 'normal';
                 if (currentState === 'bold') return 'boldIt';
                 if (currentState === 'boldIt') return 'bold';
+                return 'italic'; // Overrides aesthetic variants
             }
+
+            // Aesthetic variants (Mutually exclusive - replaces current state)
+            if (['mono', 'serif', 'double', 'cursive'].includes(toggleAction)) {
+                return toggleAction;
+            }
+
             return currentState;
         }
 
         function getCharFromState(index, state) {
-            switch(state) {
+            switch (state) {
                 case 'normal': return arrNormal[index];
-                case 'bold':   return arrBold[index];
+                case 'bold': return arrBold[index];
                 case 'italic': return arrItalic[index];
                 case 'boldIt': return arrBoldIt[index];
+                case 'mono': return arrMono[index];
+                case 'serif': return arrSerif[index];
+                case 'double': return arrDouble[index];
+                case 'cursive': return arrCursive[index];
             }
         }
 
@@ -273,7 +392,7 @@
             });
 
             const newSelection = mappedChars.join('');
-            
+
             textarea.value = before + newSelection + after;
             saveState();
 
@@ -338,7 +457,7 @@
         function loadState() {
             const cachedUni = localStorage.getItem('cachedUnicode');
             const cachedMd = localStorage.getItem('cachedMarkdown');
-            
+
             if (cachedUni) uniInput.value = cachedUni;
             if (cachedMd) mdInput.value = cachedMd;
         }
@@ -347,8 +466,167 @@
         uniInput.addEventListener('input', saveState);
         mdInput.addEventListener('input', saveState);
 
+        // function resetText(elementId) {
+        //     const textarea = document.getElementById(elementId);
+        //     // Simple confirmation to prevent accidental deletion of a long post
+        //     if (confirm("Are you sure you want to clear the editor?")) {
+        //         textarea.value = '';
+        //         saveState(); // Immediately update localStorage so the cache is cleared
+        //         textarea.focus();
+        //     }
+        // }
+
+        function stripUnicodeStyles(elementId) {
+            const textarea = document.getElementById(elementId);
+            const text = textarea.value;
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+
+            // Determine if we are stripping a selection or the whole box
+            const isSelection = start !== end;
+            const targetText = isSelection ? text.substring(start, end) : text;
+
+            // Map every character back to its index in the 'Normal' ASCII array
+            const chars = Array.from(targetText);
+            const stripped = chars.map(char => {
+                const charData = charMap.get(char);
+                // If it's a styled character we recognize, return the normal version. 
+                // Otherwise, return the character as-is (keeps spaces, newlines, etc.)
+                return charData ? arrNormal[charData.index] : char;
+            }).join('');
+
+            if (isSelection) {
+                textarea.value = text.substring(0, start) + stripped + text.substring(end);
+                // Maintain the selection highlight on the now-clean text
+                textarea.focus();
+                textarea.setSelectionRange(start, start + stripped.length);
+            } else {
+                textarea.value = stripped;
+            }
+
+            saveState();
+        }
+
+        // --- 4. History & Keyboard Shortcuts ---
+
+        let historyStack = [];
+        let historyIndex = -1;
+        const MAX_HISTORY = 50;
+
+        // Function to push current state to history stack
+        function pushHistory() {
+            const currentState = uniInput.value;
+            // Don't push if the text is the same as the last saved state
+            if (historyIndex >= 0 && historyStack[historyIndex] === currentState) return;
+
+            // If we are in the middle of the stack and make a change, prune future history
+            historyStack = historyStack.slice(0, historyIndex + 1);
+            historyStack.push(currentState);
+
+            if (historyStack.length > MAX_HISTORY) historyStack.shift();
+            historyIndex = historyStack.length - 1;
+            
+            saveState();
+        }
+
+        function undo() {
+            if (historyIndex > 0) {
+                historyIndex--;
+                uniInput.value = historyStack[historyIndex];
+                saveState();
+            }
+        }
+
+        // Global Keyboard Shortcut Listener
+        uniInput.addEventListener('keydown', function(e) {
+            // Check for Ctrl (or Cmd on Mac)
+            const isCtrl = e.ctrlKey || e.metaKey;
+
+            if (isCtrl) {
+                switch(e.key.toLowerCase()) {
+                    case 'b':
+                        e.preventDefault();
+                        applyUnicodeStyle('bold');
+                        break;
+                    case 'i':
+                        e.preventDefault();
+                        applyUnicodeStyle('italic');
+                        break;
+                    case 'z':
+                        e.preventDefault();
+                        undo();
+                        break;
+                    case 'y':
+                        e.preventDefault();
+                        redo();
+                        break;
+                    case 'm':
+                        e.preventDefault();
+                        applyUnicodeStyle('mono');
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        applyUnicodeStyle('serif');
+                        break;
+                    case 'd':
+                        e.preventDefault();
+                        applyUnicodeStyle('double');
+                        break;
+                    case 'c':
+                        e.preventDefault();
+                        applyUnicodeStyle('cursive');
+                        break;
+                }
+            }
+        });
+
+        // --- 5. Persistence & Initialization ---
+
+        function saveState() {
+            localStorage.setItem('cachedUnicode', uniInput.value);
+            localStorage.setItem('cachedMarkdown', mdInput.value);
+        }
+
+        function loadState() {
+            const cachedUni = localStorage.getItem('cachedUnicode');
+            const cachedMd = localStorage.getItem('cachedMarkdown');
+            
+            if (cachedUni) {
+                uniInput.value = cachedUni;
+                // Initialize history with the loaded state
+                historyStack = [cachedUni];
+                historyIndex = 0;
+            }
+            if (cachedMd) mdInput.value = cachedMd;
+        }
+
+        // Update apply/strip functions to push to history
+        // Wrap the existing logic calls to ensure they record state
+        const originalApply = applyUnicodeStyle;
+        applyUnicodeStyle = function(style) {
+            originalApply(style);
+            pushHistory();
+        };
+
+        const originalStrip = stripUnicodeStyles;
+        stripUnicodeStyles = function(el) {
+            originalStrip(el);
+            pushHistory();
+        };
+
+        // Event listeners
+        uniInput.addEventListener('input', () => {
+            // For typing, we use a slight debounce or wait for word breaks 
+            // to avoid filling the stack with every single letter
+            clearTimeout(window.typeTimeout);
+            window.typeTimeout = setTimeout(pushHistory, 500);
+        });
+        
+        mdInput.addEventListener('input', saveState);
+
         // Initialize
         loadState();
     </script>
 </body>
+
 </html>
